@@ -1,0 +1,33 @@
+# Сборка
+build/
+cmake-build-*/
+out/
+
+# CLion / JetBrains
+.idea/
+
+# Visual Studio / Qt Creator
+.vs/
+*.user
+CMakeLists.txt.user
+CMakeUserPresets.json
+
+# Артефакты сборки
+*.o
+*.obj
+*.exe
+*.dll
+*.a
+*.lib
+*.pdb
+*.ilk
+
+# Qt
+moc_*.cpp
+ui_*.h
+qrc_*.cpp
+*_autogen/
+
+# Системные файлы
+.DS_Store
+Thumbs.db
