@@ -1,0 +1,21 @@
+{
+    // ══════════════════════════════════════════════════════════════════
+    //  ЕДИНСТВЕННОЕ МЕСТО, ГДЕ НУЖНО ПРАВИТЬ ПУТИ.
+    //  Проверьте, что эти папки существуют у вас на компьютере.
+    //  ВАЖНО: используйте прямые слэши "/", а не обратные "\".
+    // ══════════════════════════════════════════════════════════════════
+    "ftp.qtDir": "D:/Programs/Qt/6.11.0/mingw_64",
+    "ftp.mingwDir": "D:/Programs/Qt/Tools/mingw1310_64/bin",
+    "ftp.ninjaDir": "D:/Programs/Qt/Tools/Ninja",
+    "ftp.cmakeDir": "D:/Programs/Qt/Tools/CMake_64/bin",
+
+    // Сборку запускаем через задачи (Ctrl+Shift+B), а не автоматически.
+    "cmake.configureOnOpen": false,
+
+    // Подсветка/подсказки кода берут список include-путей из сборки.
+    "C_Cpp.default.compileCommands": "${workspaceFolder}/build/compile_commands.json",
+    "C_Cpp.default.cppStandard": "c++17",
+    "files.associations": {
+        "*.h": "cpp"
+    }
+}

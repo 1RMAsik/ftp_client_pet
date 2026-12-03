@@ -1,0 +1,65 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "1. Configure (CMake)",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "-S", "${workspaceFolder}",
+                "-B", "${workspaceFolder}/build",
+                "-G", "Ninja",
+                "-DCMAKE_BUILD_TYPE=Debug",
+                "-DCMAKE_PREFIX_PATH=${config:ftp.qtDir}",
+                "-DCMAKE_CXX_COMPILER=${config:ftp.mingwDir}/g++.exe",
+                "-DCMAKE_C_COMPILER=${config:ftp.mingwDir}/gcc.exe",
+                "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+            ],
+            "options": {
+                "env": {
+                    "PATH": "${config:ftp.mingwDir};${config:ftp.ninjaDir};${config:ftp.cmakeDir};${config:ftp.qtDir}/bin;${env:PATH}"
+                }
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "2. Build",
+            "type": "shell",
+            "command": "cmake",
+            "args": ["--build", "${workspaceFolder}/build"],
+            "options": {
+                "env": {
+                    "PATH": "${config:ftp.mingwDir};${config:ftp.ninjaDir};${config:ftp.cmakeDir};${config:ftp.qtDir}/bin;${env:PATH}"
+                }
+            },
+            "group": { "kind": "build", "isDefault": true },
+            "problemMatcher": ["$gcc"],
+            "dependsOn": ["1. Configure (CMake)"]
+        },
+        {
+            "label": "3. Run",
+            "type": "shell",
+            "command": "${workspaceFolder}/build/ftp_client.exe",
+            "options": {
+                "env": {
+                    "PATH": "${config:ftp.qtDir}/bin;${config:ftp.mingwDir};${env:PATH}"
+                }
+            },
+            "dependsOn": ["2. Build"],
+            "problemMatcher": []
+        },
+        {
+            "label": "4. Tests (ctest)",
+            "type": "shell",
+            "command": "ctest",
+            "args": ["--test-dir", "${workspaceFolder}/build", "--output-on-failure"],
+            "options": {
+                "env": {
+                    "PATH": "${config:ftp.mingwDir};${config:ftp.ninjaDir};${config:ftp.cmakeDir};${config:ftp.qtDir}/bin;${env:PATH}"
+                }
+            },
+            "dependsOn": ["2. Build"],
+            "problemMatcher": []
+        }
+    ]
+}
